@@ -1,0 +1,125 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>面试题库 · {{目标岗位}}</title>
+<!--
+  使用说明（给 agent）：
+  1. 替换所有 {{...}}。
+  2. 「能力结构」区块固定放在最前。
+  3. 每个模块复制一个 <section class="module">；每道题复制一个 <details class="q">。
+  4. 标记用 <span class="tag tbd">待补</span> / <span class="tag tbd">待确认</span> / <span class="tag guess">推测</span> / <span class="tag guess">经验值</span> / <span class="tag check">需核实最新</span>。
+  5. 不引用任何外部资源，保持单文件可离线打开。
+-->
+<style>
+  :root{
+    --bg:#f7f4ef; --card:#ffffff; --ink:#3a3633; --sub:#7a726b;
+    --accent:#7a9e8e; --accent-soft:#e3ede8; --line:#e6e0d8;
+    --tbd:#f3e3c7; --guess:#e4e1f0; --check:#f2dcdc;
+  }
+  *{box-sizing:border-box}
+  body{margin:0;background:var(--bg);color:var(--ink);
+    font:16px/1.7 -apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+  .wrap{max-width:760px;margin:0 auto;padding:20px 16px 80px}
+  h1{font-size:22px;margin:8px 0 4px}
+  .meta{color:var(--sub);font-size:13px;margin-bottom:16px}
+  nav.toc{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:12px 16px;margin-bottom:20px}
+  nav.toc b{display:block;margin-bottom:6px}
+  nav.toc a{display:block;color:var(--accent);text-decoration:none;padding:3px 0}
+  section{margin-bottom:28px}
+  h2{font-size:18px;border-left:4px solid var(--accent);padding-left:10px;margin:0 0 12px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px;margin-bottom:12px}
+  table{width:100%;border-collapse:collapse;font-size:14px}
+  th,td{border-bottom:1px solid var(--line);padding:8px 6px;text-align:left;vertical-align:top}
+  th{background:var(--accent-soft);font-weight:600}
+  .scroll{overflow-x:auto}
+  details.q{background:var(--card);border:1px solid var(--line);border-radius:12px;margin-bottom:10px}
+  details.q summary{cursor:pointer;padding:12px 16px;font-weight:600;list-style:none}
+  details.q summary::-webkit-details-marker{display:none}
+  details.q summary::before{content:"＋ ";color:var(--accent)}
+  details.q[open] summary::before{content:"－ "}
+  .body{padding:0 16px 14px}
+  .label{color:var(--sub);font-size:13px;margin-top:10px}
+  .answer{background:var(--accent-soft);border-radius:8px;padding:10px 12px;margin-top:4px}
+  .tag{display:inline-block;font-size:12px;border-radius:6px;padding:0 6px;margin:0 2px}
+  .tag.tbd{background:var(--tbd)} .tag.guess{background:var(--guess)} .tag.check{background:var(--check)}
+  .top{position:fixed;right:16px;bottom:20px;background:var(--accent);color:#fff;
+    border-radius:20px;padding:6px 14px;text-decoration:none;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap" id="top">
+  <h1>面试题库 · {{目标岗位}}</h1>
+  <div class="meta">版本 {{日期}} ｜ 共 {{题目总数}} 题 ｜ 待补 {{待补条数}} 条</div>
+
+  <nav class="toc">
+    <b>目录</b>
+    <a href="#ability">一、能力结构与准备计划</a>
+    <a href="#m1">二、{{模块名1}}</a>
+    <!-- 每个模块一行 -->
+    <a href="#todo">收尾清单：待补 · 差距补强</a>
+  </nav>
+
+  <!-- 一、能力结构（固定在最前） -->
+  <section id="ability">
+    <h2>一、能力结构与准备计划</h2>
+    <div class="card">
+      <b>你的能力结构</b>
+      <p>{{3～5 句话说明能力结构的形状}} <span class="tag guess">推测</span></p>
+      <div class="scroll"><table>
+        <tr><th>能力维度</th><th>岗位看重</th><th>证据强度</th><th>支撑案例</th><th>说明</th></tr>
+        <tr><td>{{维度}}</td><td>{{高/中/低}}</td><td>{{强/中/弱/无}}</td><td>{{项目}}</td><td>{{说明}}</td></tr>
+      </table></div>
+    </div>
+    <div class="card">
+      <b>核心长处</b>
+      <p><b>{{长处 1 一句话结论}}</b><br>{{2～3 点讲法}}<br>案例：{{项目 + 数字}}<br><span class="tag tbd">待补</span> {{还缺什么}}</p>
+    </div>
+    <div class="card">
+      <b>自我介绍</b>
+      <div class="label">1 分钟版</div><div class="answer">{{1 分钟版}}</div>
+      <div class="label">3 分钟版</div><div class="answer">{{3 分钟版}}</div>
+    </div>
+    <div class="card">
+      <b>准备计划</b>
+      <div class="scroll"><table>
+        <tr><th>时间</th><th>做什么</th></tr>
+        <tr><td>{{第 1 周}}</td><td>{{内容}}</td></tr>
+      </table></div>
+    </div>
+  </section>
+
+  <!-- 模块：复制这一整段 -->
+  <section class="module" id="m1">
+    <h2>二、{{模块名1}}</h2>
+
+    <!-- 题目：复制这一整段 -->
+    <details class="q">
+      <summary>{{题目}}</summary>
+      <div class="body">
+        <div class="label">考察点</div><div>{{考察点}}</div>
+        <div class="label">回答骨架</div><div>{{结论 → 要点 → 案例 → 收尾}}</div>
+        <div class="label">用你的素材</div><div>{{项目、数字}}</div>
+        <div class="label">参考答案</div><div class="answer">{{参考答案}}</div>
+        <div class="label">可能的追问</div><div>{{追问 1：答题方向}}<br>{{追问 2：答题方向}}</div>
+        <div class="label">待补</div><div><span class="tag tbd">待补</span> {{内容}}</div>
+      </div>
+    </details>
+  </section>
+
+  <!-- 附录 -->
+  <section id="todo">
+    <h2>收尾清单</h2>
+    <div class="card"><b>待补 / 待确认（按重要性排序）</b><ol><li>{{最重要的一条}}</li></ol></div>
+    <div class="card"><b>差距补强清单</b>
+      <div class="scroll"><table>
+        <tr><th>补什么</th><th>怎么补</th><th>大概多久</th></tr>
+        <tr><td>{{内容}}</td><td>{{方法}}</td><td>{{时间}} <span class="tag guess">推测</span></td></tr>
+      </table></div>
+    </div>
+  </section>
+</div>
+<a class="top" href="#top">↑ 目录</a>
+</body>
+</html>
